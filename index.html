@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIoT MCQ Test Practice</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--bg2:#0f1525;--bg3:#161d30;--bg4:#1e2740;
+  --border:#2a3550;--border2:#3a4a6a;
+  --text:#e8edf8;--text2:#8b9abf;--text3:#5a6a8a;
+  --accent:#4f8ef7;--accent2:#7c6af7;--accent3:#f74f8e;
+  --green:#22d07a;--orange:#f7a033;--red:#f74f4f;--gray:#3a4a6a;
+  --card:#131929;--shadow:0 8px 32px rgba(0,0,0,0.4);
+  --radius:12px;--radius2:8px;
+}
+.light{
+  --bg:#f0f4ff;--bg2:#e8edf8;--bg3:#dde4f5;--bg4:#d0d9f0;
+  --border:#c5d0e8;--border2:#a8b8d8;
+  --text:#1a2040;--text2:#4a5a7a;--text3:#8090b0;
+  --card:#ffffff;--shadow:0 8px 32px rgba(79,142,247,0.12);
+}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.3s,color 0.3s}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+/* NAV */
+.nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-brand{font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.3px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme-btn{background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2);padding:6px 10px;cursor:pointer;font-size:16px;transition:all 0.2s}
+.theme-btn:hover{background:var(--bg4);color:var(--text)}
+
+/* HOME */
+.home{max-width:800px;margin:0 auto;padding:48px 24px;width:100%}
+.home-hero{text-align:center;margin-bottom:48px}
+.home-badge{display:inline-block;background:linear-gradient(135deg,rgba(79,142,247,0.15),rgba(124,106,247,0.15));border:1px solid rgba(79,142,247,0.3);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.home-title{font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:16px}
+.home-title span{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.home-sub{color:var(--text2);font-size:16px;line-height:1.6}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;transition:transform 0.2s,border-color 0.2s}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--border2)}
+.stat-num{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'JetBrains Mono',monospace}
+.stat-label{color:var(--text2);font-size:13px;margin-top:4px;font-weight:500}
+.scheme-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:32px}
+.scheme-title{font-size:14px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.scheme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.scheme-row:last-child{border-bottom:none}
+.scheme-label{color:var(--text);font-size:14px;font-weight:500}
+.scheme-badge{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px}
+.badge-green{background:rgba(34,208,122,0.12);color:var(--green);border:1px solid rgba(34,208,122,0.3)}
+.badge-red{background:rgba(247,79,79,0.12);color:var(--red);border:1px solid rgba(247,79,79,0.3)}
+.badge-gray{background:rgba(58,74,106,0.3);color:var(--text2);border:1px solid var(--border)}
+.start-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:var(--radius);color:white;font-size:16px;font-weight:700;font-family:'Sora',sans-serif;padding:16px;cursor:pointer;transition:all 0.2s;letter-spacing:0.3px}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.4)}
+.start-btn:active{transform:translateY(0)}
+
+/* TEST LAYOUT */
+.test-layout{display:flex;flex:1;overflow:hidden;height:calc(100vh - 56px)}
+.test-main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.test-sidebar{width:280px;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;flex-shrink:0}
+
+/* TIMER BAR */
+.timer-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.progress-info{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.prog-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)}
+.prog-dot{width:8px;height:8px;border-radius:50%}
+.prog-bar-wrap{flex:1;min-width:120px;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 0.3s}
+.submit-top-btn{background:linear-gradient(135deg,var(--red),#c0392b);border:none;border-radius:8px;color:white;font-size:13px;font-weight:700;font-family:'Sora',sans-serif;padding:8px 16px;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.submit-top-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(247,79,79,0.4)}
+
+/* QUESTION AREA */
+.question-area{padding:28px 32px;flex:1}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.q-num-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:0.5px}
+.q-section{color:var(--text3);font-size:12px;font-family:'JetBrains Mono',monospace}
+.q-text{font-size:17px;font-weight:600;line-height:1.65;color:var(--text);margin-bottom:28px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px}
+.options-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.option-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 18px;cursor:pointer;text-align:left;display:flex;align-items:flex-start;gap:14px;transition:all 0.15s;font-family:'Sora',sans-serif;color:var(--text);font-size:14px;line-height:1.5}
+.option-btn:hover{border-color:var(--accent);background:rgba(79,142,247,0.06);transform:translateX(3px)}
+.option-btn.selected{border-color:var(--accent);background:rgba(79,142,247,0.1);color:var(--text)}
+.option-letter{min-width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2);font-family:'JetBrains Mono',monospace;flex-shrink:0;transition:all 0.15s}
+.option-btn.selected .option-letter{background:var(--accent);border-color:var(--accent);color:white}
+.option-text{padding-top:2px}
+.nav-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.nav-btn{background:var(--bg3);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;font-family:'Sora',sans-serif;padding:10px 20px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover:not(:disabled){background:var(--bg4);border-color:var(--border2)}
+.nav-btn:disabled{opacity:0.4;cursor:not-allowed}
+.nav-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:white}
+.nav-btn.primary:hover:not(:disabled){box-shadow:0 4px 16px rgba(79,142,247,0.35)}
+.clear-btn{background:transparent;border:1.5px solid var(--border);border-radius:8px;color:var(--text3);font-size:13px;font-weight:500;font-family:'Sora',sans-serif;padding:10px 16px;cursor:pointer;transition:all 0.2s;margin-left:auto}
+.clear-btn:hover{border-color:var(--orange);color:var(--orange)}
+
+/* SIDEBAR */
+.sidebar-header{padding:16px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.legend{display:flex;flex-direction:column;gap:6px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.legend-green{background:var(--green)}
+.legend-orange{background:var(--orange)}
+.legend-gray{background:var(--gray)}
+.legend-blue{background:var(--accent)}
+.palette{padding:16px}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.p-btn{aspect-ratio:1;border-radius:6px;border:1.5px solid transparent;background:var(--bg3);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;font-family:'JetBrains Mono',monospace}
+.p-btn:hover{transform:scale(1.1);z-index:1}
+.p-btn.p-answered{background:rgba(34,208,122,0.15);color:var(--green);border-color:var(--green)}
+.p-btn.p-visited{background:rgba(247,160,51,0.15);color:var(--orange);border-color:var(--orange)}
+.p-btn.p-current{background:var(--accent);color:white;border-color:var(--accent);transform:scale(1.1)}
+.p-btn.p-current.p-answered{background:var(--green);border-color:var(--green)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;padding:24px;backdrop-filter:blur(4px)}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.modal-icon{font-size:48px;text-align:center;margin-bottom:16px}
+.modal-title{font-size:20px;font-weight:700;text-align:center;margin-bottom:8px}
+.modal-sub{color:var(--text2);text-align:center;font-size:14px;margin-bottom:24px;line-height:1.6}
+.modal-stats{background:var(--bg2);border-radius:10px;padding:16px;margin-bottom:24px;display:flex;flex-direction:column;gap:8px}
+.modal-stat{display:flex;justify-content:space-between;font-size:14px}
+.modal-stat-label{color:var(--text2)}
+.modal-stat-val{font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace}
+.modal-btns{display:flex;gap:12px}
+.modal-btn{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;border:none}
+.modal-cancel{background:var(--bg3);color:var(--text2);border:1.5px solid var(--border)}
+.modal-cancel:hover{background:var(--bg4);color:var(--text)}
+.modal-confirm{background:linear-gradient(135deg,var(--red),#c0392b);color:white}
+.modal-confirm:hover{box-shadow:0 4px 16px rgba(247,79,79,0.4)}
+
+/* RESULT */
+.result-page{max-width:900px;margin:0 auto;padding:40px 24px;width:100%}
+.result-hero{text-align:center;margin-bottom:40px}
+.result-badge{display:inline-block;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px;letter-spacing:0.5px}
+.badge-excellent{background:rgba(34,208,122,0.15);color:var(--green);border:1px solid rgba(34,208,122,0.3)}
+.badge-good{background:rgba(79,142,247,0.15);color:var(--accent);border:1px solid rgba(79,142,247,0.3)}
+.badge-average{background:rgba(247,160,51,0.15);color:var(--orange);border:1px solid rgba(247,160,51,0.3)}
+.badge-poor{background:rgba(247,79,79,0.15);color:var(--red);border:1px solid rgba(247,79,79,0.3)}
+.result-score{font-size:clamp(52px,10vw,88px);font-weight:800;font-family:'JetBrains Mono',monospace;letter-spacing:-2px;line-height:1}
+.score-excellent{background:linear-gradient(135deg,var(--green),#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-good{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-average{background:linear-gradient(135deg,var(--orange),#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-poor{background:linear-gradient(135deg,var(--red),#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-label{color:var(--text2);font-size:15px;margin-top:8px}
+.result-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:32px}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+.result-card-num{font-size:28px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:4px}
+.result-card-label{color:var(--text2);font-size:12px;font-weight:500}
+.num-total{color:var(--text)}
+.num-solved{color:var(--accent)}
+.num-correct{color:var(--green)}
+.num-incorrect{color:var(--red)}
+.num-unanswered{color:var(--text3)}
+.num-marks{color:var(--accent2)}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.result-btn{flex:1;min-width:160px;padding:14px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;border:none;transition:all 0.2s}
+.btn-review{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}
+.btn-review:hover{box-shadow:0 4px 16px rgba(79,142,247,0.4);transform:translateY(-1px)}
+.btn-retry{background:var(--bg3);color:var(--text);border:1.5px solid var(--border)}
+.btn-retry:hover{background:var(--bg4)}
+
+/* REVIEW */
+.review-page{max-width:860px;margin:0 auto;padding:32px 24px;width:100%}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.review-title{font-size:22px;font-weight:800}
+.review-filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{background:var(--bg3);border:1.5px solid var(--border);border-radius:8px;color:var(--text2);font-size:12px;font-weight:600;font-family:'Sora',sans-serif;padding:6px 14px;cursor:pointer;transition:all 0.2s}
+.filter-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(79,142,247,0.1)}
+.review-items{display:flex;flex-direction:column;gap:16px}
+.review-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.review-item-header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
+.review-q-num{font-size:12px;font-weight:700;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.review-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;letter-spacing:0.5px}
+.status-correct{background:rgba(34,208,122,0.1);color:var(--green);border:1px solid rgba(34,208,122,0.3)}
+.status-incorrect{background:rgba(247,79,79,0.1);color:var(--red);border:1px solid rgba(247,79,79,0.3)}
+.status-unanswered{background:rgba(58,74,106,0.3);color:var(--text3);border:1px solid var(--border)}
+.review-q-text{padding:16px 18px;font-size:14px;font-weight:600;line-height:1.6;color:var(--text)}
+.review-options{padding:0 18px 16px}
+.review-option{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:13px;border:1px solid transparent;line-height:1.5}
+.review-option.correct{background:rgba(34,208,122,0.08);border-color:rgba(34,208,122,0.25);color:var(--green)}
+.review-option.incorrect{background:rgba(247,79,79,0.08);border-color:rgba(247,79,79,0.25);color:var(--red)}
+.review-option.neutral{color:var(--text2)}
+.review-opt-letter{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;min-width:22px;opacity:0.7}
+.back-btn{background:var(--bg3);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;font-family:'Sora',sans-serif;padding:10px 18px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.back-btn:hover{background:var(--bg4)}
+
+@media(max-width:768px){
+  .test-layout{flex-direction:column;height:auto}
+  .test-sidebar{width:100%;border-left:none;border-top:1px solid var(--border);order:3}
+  .test-main{overflow-y:unset}
+  .timer-bar{flex-wrap:wrap}
+  .question-area{padding:20px 16px}
+  .home{padding:32px 16px}
+  .result-page,.review-page{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const QUESTIONS = [{"id":1,"question":"What is the primary goal of Artificial Intelligence (AI) in modern computing?","optionA":"To increase the storage capacity of hardware devices","optionB":"To simulate human intelligence processes by machines","optionC":"To replace the need for internet connectivity in all devices","optionD":"To create physical robots that look exactly like humans","correctAnswer":"B"},{"id":2,"question":"How does AIoT differ from traditional IoT?","optionA":"AIoT adds a 'brain' to the connectivity, allowing for intelligent decision-making","optionB":"AIoT does not require sensors to collect data","optionC":"Traditional IoT is faster because it doesn't use Artificial Intelligence","optionD":"AIoT can only be used in industrial settings, not in homes","correctAnswer":"A"},{"id":3,"question":"Which industry uses AI to detect fraudulent transactions in real-time?","optionA":"Agriculture","optionB":"Entertainment","optionC":"Finance","optionD":"Manufacturing","correctAnswer":"C"},{"id":4,"question":"What is the primary role of 'Edge Computing' in an AIoT ecosystem?","optionA":"To back up data to a physical hard drive once a week","optionB":"To replace the need for sensors in IoT devices","optionC":"To increase the distance data must travel to be analysed","optionD":"To process data locally on the device rather than in a centralized cloud","correctAnswer":"D"},{"id":5,"question":"In healthcare, AI is increasingly used to improve the accuracy of which task?","optionA":"Analysing medical imagery to detect anomalies","optionB":"Hospital bed maintenance","optionC":"Scheduling cafeteria menus","optionD":"Manufacturing surgical tools manually","correctAnswer":"A"},{"id":6,"question":"Which of the following is a key component of a 'Smart City' powered by IoT?","optionA":"Building more roads for cars B)","optionB":"Manually counting every person who enters a park","optionC":"Removing all electronic devices from public spaces","optionD":"Sensors that monitor traffic flow and air quality","correctAnswer":"D"},{"id":7,"question":"What does 'Predictive Maintenance' in manufacturing aim to achieve?","optionA":"Fixing a machine only after it has completely broken down","optionB":"Forecasting when a machine will fail to perform maintenance proactively","optionC":"Replacing all machines every year regardless of their condition","optionD":"Using humans to watch machines 24/7","correctAnswer":"B"},{"id":8,"question":"An autonomous vehicle is a prime example of AIoT because:","optionA":"It has four wheels and a steering wheel","optionB":"It uses sensors to perceive its environment and AI to navigate","optionC":"It can be painted any color the user wants","optionD":"It requires a human driver to make every decision","correctAnswer":"B"},{"id":9,"question":"Which of these is a benefit of integrating AI with a Smart Grid?","optionA":"It makes the grid more vulnerable to weather","optionB":"It requires everyone to use less electricity permanently","optionC":"It optimizes energy consumption and predicts outages","optionD":"It removes the need for any renewable energy sources","correctAnswer":"C"},{"id":10,"question":"In a retail environment, how does AI typically interact with IoT data?","optionA":"By providing personalized product recommendations","optionB":"By deleting customer purchase history every day","optionC":"By increasing the price of items for every customer","optionD":"By turning off the lights in the store when customers arrive","correctAnswer":"A"},{"id":11,"question":"What characterizes the 'Intelligence' in Artificial Intelligence?","optionA":"The ability to follow a fixed set of instructions without change","optionB":"Learning from data, recognizing patterns, and making decisions","optionC":"The physical speed at which a computer can be moved","optionD":"Having the exact same emotions as a human being","correctAnswer":"B"},{"id":12,"question":"Which of the following best describes 'Smart Wearables' in AIoT?","optionA":"Clothing that simply changes color in the sun","optionB":"Traditional watches that only show the time and date","optionC":"Devices that monitor health metrics and can predict medical events","optionD":"Shoes that are made of recycled plastic","correctAnswer":"C"},{"id":13,"question":"What is the main advantage of AIoT security cameras over standard CCTV?","optionA":"They can autonomously identify intruders and trigger specific actions","optionB":"They use more electricity than standard cameras","optionC":"They only record in black and white","optionD":"They must be manually turned on by a guard every hour","correctAnswer":"A"},{"id":14,"question":"What role do 'Sensors' play in an IoT system?","optionA":"They provide the power for the entire network","optionB":"They detect changes in the environment and collect data","optionC":"They are the physical enclosures for the computer chips","optionD":"They translate digital code into human language","correctAnswer":"B"},{"id":15,"question":"How does 'Industrial IoT' (IIoT) optimize supply chains?","optionA":"By replacing all trucks with bicycles","optionB":"By tracking goods in real-time to improve logistics","optionC":"By ensuring that no data is shared between different factories","optionD":"By hiring more people to manually write down shipping addresses","correctAnswer":"B"},{"id":16,"question":"In the AIoT equation 'AI + IoT', which part acts as the 'brain'?","optionA":"The physical wires and sensors (IoT)","optionB":"The user's manual provided in the box","optionC":"The plastic casing of the device","optionD":"The Artificial Intelligence (AI) algorithms","correctAnswer":"D"},{"id":17,"question":"Which of these is a challenge for traditional IoT that AIoT helps solve?","optionA":"The lack of data being generated","optionB":"IoT devices being too small to see","optionC":"The overwhelming amount of data needing manual analysis","optionD":"The inability of devices to connect to a power source","correctAnswer":"C"},{"id":18,"question":"What is 'Machine Learning' in the context of AI?","optionA":"Machines teaching humans how to read","optionB":"Algorithms that improve through experience and data","optionC":"Building machines out of books and paper","optionD":"A machine that physically moves to a school to learn","correctAnswer":"B"},{"id":19,"question":"In a Smart Home, what is an example of an AIoT application?","optionA":"A traditional wooden door with a key","optionB":"A window that can be opened manually","optionC":"A light bulb that only turns on when you flip a switch","optionD":"A thermostat that learns your schedule and adjusts temperature automatically","correctAnswer":"D"},{"id":20,"question":"What does 'Proactive' mean in the context of AIoT systems?","optionA":"Anticipating needs or issues before they occur and taking action","optionB":"Waiting for a user to give a command before doing anything","optionC":"Only working when the internet is at its maximum speed","optionD":"Deleting all stored data every hour to save space","correctAnswer":"A"},{"id":21,"question":"How does AIoT impact the field of Agriculture?","optionA":"By forcing farmers to use only hand tools","optionB":"By ensuring that no plants ever get water","optionC":"By monitoring soil moisture and automatically adjusting irrigation","optionD":"By making tractors heavier so they sink into the mud","correctAnswer":"C"},{"id":22,"question":"What is the primary difference between AI and traditional software?","optionA":"AI is always free, while software costs money","optionB":"AI can learn and adapt, while traditional software follows rigid rules","optionC":"Software can be used on a computer, but AI cannot","optionD":"Traditional software is written by humans, but AI is not","correctAnswer":"B"},{"id":23,"question":"In the context of IoT, what is a 'Gateway'?","optionA":"A physical door in a data center","optionB":"The box the device was shipped in","optionC":"A password that you must type in every 5 minutes","optionD":"A device that connects IoT sensors to the broader internet or cloud","correctAnswer":"D"},{"id":24,"question":"Which of these is a potential risk of highly integrated AIoT systems?","optionA":"Devices becoming too friendly with each other","optionB":"Cyber security vulnerabilities and data privacy concerns","optionC":"Devices running out of internet if too many are connected","optionD":"AIoT devices turning into physical robots that eat electricity","correctAnswer":"B"},{"id":25,"question":"What does 'Real-time' mean in AIoT processing?","optionA":"Data is processed and acted upon immediately as it is received","optionB":"Processing that takes at least a week to complete","optionC":"Data that only shows the time on a digital clock","optionD":"Only working when it's exactly 12:00 PM","correctAnswer":"A"},{"id":26,"question":"How can AIoT improve the quality of life for the elderly?","optionA":"By removing all electronic devices from their homes","optionB":"By making all remote controls larger and heavier","optionC":"By using sensors to detect falls and automatically alerting emergency services","optionD":"By requiring them to learn complex coding to use a microwave","correctAnswer":"C"},{"id":27,"question":"In the AIoT ecosystem, what is the 'Cloud' primarily used for?","optionA":"To create actual rain for indoor gardens","optionB":"For long-term data storage and complex, non-urgent analysis","optionC":"To physically hold the devices in the air","optionD":"To make sure devices only work when it's cloudy outside","correctAnswer":"B"},{"id":28,"question":"What is the primary role of an IoT gateway in bridging mobile devices and IoT networks?","optionA":"Physical device storage","optionB":"Increasing sensor battery size","optionC":"Protocol translation and data routing","optionD":"Eliminating the need for Wi-Fi","correctAnswer":"C"},{"id":29,"question":"Which protocol is typically used by mobile devices to communicate with a gateway over a local network?","optionA":"LoRaWAN","optionB":"Zigbee","optionC":"Wi-Fi or Bluetooth","optionD":"NB-IoT","correctAnswer":"C"},{"id":30,"question":"Why do IoT sensors often use different protocols than mobile devices?","optionA":"To prevent mobile devices from connecting","optionB":"To conserve power and battery life","optionC":"Because sensors are faster","optionD":"To use more bandwidth","correctAnswer":"B"},{"id":31,"question":"What is 'Edge Computing' in the context of an IoT gateway?","optionA":"Processing data locally at the gateway before sending it to the cloud","optionB":"Storing data in a remote data center","optionC":"Using a mobile device to calculate sensor data","optionD":"A type of physical mounting for gateways","correctAnswer":"A"},{"id":32,"question":"Which technique allows a mobile app to find a gateway on a network without an IP address?","optionA":"Manual IP entry","optionB":"FTP Scanning","optionC":"BGP Routing","optionD":"mDNS/DNS-SD (Service Discovery)","correctAnswer":"D"},{"id":33,"question":"What does 'Provisioning' mean in IoT-mobile connectivity?","optionA":"Deleting old sensor data","optionB":"Setting up a device with network credentials","optionC":"Manufacturing the physical gateway","optionD":"Selling the device to a user","correctAnswer":"B"},{"id":34,"question":"Which protocol is a lightweight 'publish-subscribe' model common in IoT gateways?","optionA":"HTTP/1.1","optionB":"FTP","optionC":"MQTT","optionD":"SMTP","correctAnswer":"C"},{"id":35,"question":"In the MQTT architecture, the gateway often acts as the:","optionA":"Battery","optionB":"Broker","optionC":"Browser","optionD":"Antenna","correctAnswer":"B"},{"id":36,"question":"What is the benefit of Data Aggregation at the gateway?","optionA":"Physical sensor protection","optionB":"Reduced bandwidth usage and cloud costs","optionC":"Increased latency","optionD":"More frequent battery changes","correctAnswer":"B"},{"id":37,"question":"Which connectivity method is used for initial setup between a mobile and a headless gateway?","optionA":"Ethernet","optionB":"Fiber optics","optionC":"Satellite","optionD":"BLE (Bluetooth Low Energy)","correctAnswer":"D"},{"id":38,"question":"How does a gateway enhance security for low-power sensors?","optionA":"Turning off the network","optionB":"Providing advanced encryption (TLS) that sensors can't handle","optionC":"Hiding the sensors under a box","optionD":"Using shorter cables","correctAnswer":"B"},{"id":39,"question":"Which protocol offers full-duplex, real-time communication for mobile-to-gateway apps?","optionA":"WebSockets","optionB":"HTTP GET","optionC":"POP3","optionD":"SNMP","correctAnswer":"A"},{"id":40,"question":"What is the 'Southbound' interface of an IoT gateway?","optionA":"The connection toward the cloud","optionB":"The connection toward the sensors","optionC":"The physical bottom of the device","optionD":"The power supply","correctAnswer":"B"},{"id":41,"question":"The DHT11 sensor is commonly used to measure which two environmental factors?","optionA":"Pressure and Altitude","optionB":"CO2 and Oxygen","optionC":"Temperature and Humidity","optionD":"Light and Proximity","correctAnswer":"C"},{"id":42,"question":"MEMS technology in sensors stands for:","optionA":"Micro-Electromechanical Systems","optionB":"Mechanical Engineering Measurement Systems","optionC":"Mobile Electronic Monitoring Sensors","optionD":"Multi-Electronic Management Systems","correctAnswer":"A"},{"id":43,"question":"Which sensor operates based on the reflection of sound waves to measure distance?","optionA":"Infrared Sensor","optionB":"Lidar","optionC":"Ultrasonic Sensor","optionD":"Capacitive Sensor","correctAnswer":"C"},{"id":44,"question":"In an IoT system, 'Hysteresis' in a sensor refers to:","optionA":"The maximum voltage a sensor can handle","optionB":"The lag between input change and output response","optionC":"The physical size of the sensor","optionD":"The wireless range of the sensor","correctAnswer":"B"},{"id":45,"question":"Which MQ-series sensor is famously used for detecting Carbon Monoxide?","optionA":"MQ-2","optionB":"MQ-135","optionC":"MQ-7","optionD":"MQ-4","correctAnswer":"C"},{"id":46,"question":"What is 'Resolution' in the context of an IoT sensor?","optionA":"The speed of data transmission","optionB":"The maximum range of the sensor","optionC":"The physical durability of the casing","optionD":"The smallest change in input that produces a detectable change in output","correctAnswer":"D"},{"id":47,"question":"Which sensor would be most appropriate for measuring the tilt of a smartphone?","optionA":"Barometer","optionB":"Magnetometer","optionC":"Accelerometer","optionD":"Hygrometer","correctAnswer":"C"},{"id":48,"question":"A 'Smart Sensor' differs from a basic sensor because it includes:","optionA":"Onboard processing and communication capabilities","optionB":"A larger battery","optionC":"A waterproof coating","optionD":"A physical display","correctAnswer":"A"},{"id":49,"question":"Which principle allows a capacitive touch sensor to detect a finger?","optionA":"Change in electrical resistance","optionB":"Change in electrical capacitance","optionC":"Interruption of a light beam","optionD":"Vibration detection","correctAnswer":"B"},{"id":50,"question":"The 'Hall Effect' is typically utilized to sense which of the following?","optionA":"Sound levels","optionB":"Ultraviolet light","optionC":"Gas leaks","optionD":"Magnetic fields","correctAnswer":"D"},{"id":51,"question":"What does the 'Sampling Rate' of a sensor define?","optionA":"The accuracy of the sensor","optionB":"The number of times a sensor reads data per second","optionC":"The power consumption per hour","optionD":"The cost of the sensor unit","correctAnswer":"B"},{"id":52,"question":"Which IoT application primarily uses PPG (Photoplethysmography) sensors?","optionA":"Wearable Heart Rate Monitoring","optionB":"Smart Agriculture","optionC":"Industrial Vibration Analysis","optionD":"Smart Parking","correctAnswer":"A"},{"id":53,"question":"Lidar sensors use which medium to measure distance?","optionA":"Radio waves","optionB":"Sound waves","optionC":"Laser light","optionD":"Magnetic pulses","correctAnswer":"C"},{"id":54,"question":"What is the main advantage of a passive sensor over an active sensor?","optionA":"It provides higher resolution","optionB":"It does not require an external power source to produce a signal","optionC":"It is always faster","optionD":"It can transmit data over longer distances","correctAnswer":"B"},{"id":55,"question":"Which sensor is essential for an autonomous drone to maintain a consistent altitude above sea level?","optionA":"Barometric Pressure Sensor","optionB":"Thermistor","optionC":"Microphone","optionD":"Rain Sensor","correctAnswer":"A"},{"id":56,"question":"What is 'Sensor Fusion' in IoT?","optionA":"Physically soldering two sensors together","optionB":"Combining data from multiple sensors to improve accuracy/inference","optionC":"Reducing the power consumption of a sensor","optionD":"Converting analog data to digital","correctAnswer":"B"},{"id":57,"question":"An 'Actuator' in an IoT system is responsible for:","optionA":"Collecting data","optionB":"Storing historical data","optionC":"Calculating logic","optionD":"Converting electrical signals into physical action","correctAnswer":"D"},{"id":58,"question":"Which of these is a common 'Noise' source for electronic sensors?","optionA":"High CPU clock speed","optionB":"Low humidity","optionC":"Electromagnetic Interference (EMI)","optionD":"Digital encryption","correctAnswer":"C"},{"id":59,"question":"In smart agriculture, a 'Capacitive Soil Moisture Sensor' is preferred over resistive ones because:","optionA":"It is cheaper","optionB":"It is less prone to corrosion","optionC":"It uses more power","optionD":"It is easier to program","correctAnswer":"B"},{"id":60,"question":"Which communication protocol is frequently used to connect sensors to microcontrollers over short distances?","optionA":"I2C","optionB":"HTTP","optionC":"SMTP","optionD":"FTP","correctAnswer":"A"},{"id":61,"question":"A Thermistor's resistance changes based on:","optionA":"Light","optionB":"Pressure","optionC":"Temperature","optionD":"Moisture","correctAnswer":"C"},{"id":62,"question":"Which sensor is used in smart cities to detect the presence of a car in a parking spot?","optionA":"Anemometer","optionB":"Magnetometer or Ultrasonic sensor","optionC":"Gas sensor","optionD":"pH sensor","correctAnswer":"B"},{"id":63,"question":"The 'Accuracy' of a sensor is defined as:","optionA":"How repeatable the measurement is","optionB":"How fast the sensor responds","optionC":"How close the measured value is to the true value","optionD":"The price of the sensor","correctAnswer":"C"},{"id":64,"question":"What type of sensor is used to measure the acidity or alkalinity of a liquid in IoT water monitoring?","optionA":"Turbidity sensor","optionB":"pH sensor","optionC":"Conductivity sensor","optionD":"Flow sensor","correctAnswer":"B"},{"id":65,"question":"Which sensor would be used to detect a 'Black-out' or power failure in a smart home?","optionA":"Voltage sensor","optionB":"Current sensor","optionC":"LDR (Light Dependent Resistor)","optionD":"All of the above (context-dependent)","correctAnswer":"D"},{"id":66,"question":"A Load Cell is a type of sensor used to measure:","optionA":"Battery life","optionB":"Weight or Force","optionC":"Data traffic","optionD":"Wind speed","correctAnswer":"B"},{"id":67,"question":"What does 'Calibration' involve in sensor technology?","optionA":"Adjusting the output to match a known standard","optionB":"Cleaning the sensor","optionC":"Updating the firmware","optionD":"Changing the battery","correctAnswer":"A"},{"id":68,"question":"Which gas does an MQ-135 sensor typically monitor for air quality?","optionA":"Pure Oxygen","optionB":"Ammonia, Benzene, and Smoke","optionC":"Helium","optionD":"Nitrogen","correctAnswer":"B"},{"id":69,"question":"In an Industrial IoT (IIoT) setting, vibration sensors help in:","optionA":"Predictive Maintenance","optionB":"Employee tracking","optionC":"Inventory counting","optionD":"Lighting control","correctAnswer":"A"},{"id":70,"question":"What is a 'Gyroscope' used for in IoT devices?","optionA":"Measuring linear acceleration","optionB":"Measuring atmospheric pressure","optionC":"Measuring angular velocity or orientation","optionD":"Measuring soil acidity","correctAnswer":"C"},{"id":71,"question":"Which of the following is a 'Digital' sensor?","optionA":"A simple potentiometer","optionB":"DS18B20 Temperature Sensor","optionC":"A basic photoresistor","optionD":"A raw strain gauge","correctAnswer":"B"},{"id":72,"question":"What does 'Sensitivity' mean for a sensor?","optionA":"How fragile the sensor is","optionB":"The wireless signal strength","optionC":"The color of the sensor","optionD":"The ratio of change in output to the change in input","correctAnswer":"D"},{"id":73,"question":"Which sensor is used to detect concentration of particles like dust or soot in the air?","optionA":"PM2.5 Sensor","optionB":"Humidity Sensor","optionC":"Sound Sensor","optionD":"UV Sensor","correctAnswer":"A"},{"id":74,"question":"The 'Operating Voltage' of most common IoT sensors is typically:","optionA":"110V \u2013 220V","optionB":"3.3V or 5V","optionC":"12V \u2013 24V","optionD":"0.1V \u2013 0.5V","correctAnswer":"B"},{"id":75,"question":"Which of the following is a key challenge in deploying remote IoT sensor nodes?","optionA":"Excessive data storage","optionB":"Power management/Battery life","optionC":"Too many colors available","optionD":"Fast internet","correctAnswer":"B"},{"id":76,"question":"Which of the following is a primary communication protocol often used in AIoT for low-power, long-range device connectivity?","optionA":"HTTP","optionB":"FTP","optionC":"MQTT","optionD":"SMTP","correctAnswer":"C"},{"id":77,"question":"In the context of AIoT, what does 'Edge Computing' primarily aim to reduce?","optionA":"Latency","optionB":"Power consumption","optionC":"Device cost","optionD":"Physical size","correctAnswer":"A"},{"id":78,"question":"Which platform is widely used for training deep learning models that are later deployed on AIoT devices?","optionA":"WordPress","optionB":"TensorFlow","optionC":"Salesforce","optionD":"Slack","correctAnswer":"B"},{"id":79,"question":"What is the main function of a Gateway in an AIoT architecture?","optionA":"To act as a primary user interface","optionB":"To replace the need for sensors","optionC":"To store all historical data locally forever","optionD":"To bridge the gap between local sensors and the cloud","correctAnswer":"D"},{"id":80,"question":"For a Smart Traffic Signal System for color blind individuals, which AI technique is most useful?","optionA":"Natural Language Processing","optionB":"Computer Vision","optionC":"Genetic Algorithms","optionD":"Speech Recognition","correctAnswer":"B"},{"id":81,"question":"In a traffic system for the color blind, how might AI assist beyond simple color recognition?","optionA":"By counting the number of cars","optionB":"By identifying signal shapes or positions to provide redundant information","optionC":"By changing the speed limit automatically","optionD":"By playing music at the intersection","correctAnswer":"B"},{"id":82,"question":"Which sensor is essential for an AIoT Plant Health Analysis system to measure hydration?","optionA":"Gyroscope","optionB":"Barometer","optionC":"Soil Moisture Sensor","optionD":"Accelerometer","correctAnswer":"C"},{"id":83,"question":"When using AI for Plant Health Analysis, what does 'Multispectral Imaging' help detect?","optionA":"The price of the plant","optionB":"Early signs of stress or disease not visible to the naked eye","optionC":"The height of the plant","optionD":"The type of pot being used","correctAnswer":"B"},{"id":84,"question":"A Smart Door Access Control System using AIoT most commonly relies on which biometric?","optionA":"Facial Recognition","optionB":"Heart rate","optionC":"Body temperature","optionD":"Step count","correctAnswer":"A"},{"id":85,"question":"What is a 'Digital Twin' in the context of AIoT applications?","optionA":"A second physical device kept as a backup","optionB":"Two users having the same access rights","optionC":"A virtual representation of a physical object or system","optionD":"An AI that talks like a human","correctAnswer":"C"},{"id":86,"question":"Which of these is a popular hardware platform for prototyping AIoT applications due to its GPIO pins and processing power?","optionA":"Kindle","optionB":"Raspberry Pi","optionC":"Fitbit","optionD":"Roku","correctAnswer":"B"},{"id":87,"question":"In AIoT, 'Inference' refers to:","optionA":"Collecting raw data from sensors","optionB":"Training a model on a supercomputer","optionC":"Running a trained AI model on new data to make predictions","optionD":"Deleting old data from the database","correctAnswer":"C"},{"id":88,"question":"What is the benefit of using a 'Shape-based' traffic signal for color blind users?","optionA":"It uses less electricity","optionB":"It prevents bulbs from burning out","optionC":"It makes the signal brighter","optionD":"It provides a visual cue that doesn't rely solely on color perception","correctAnswer":"D"},{"id":89,"question":"For Plant Health Analysis, which AI model type is best suited for identifying leaf diseases from images?","optionA":"Linear Regression","optionB":"Convolutional Neural Networks (CNN)","optionC":"K-Means Clustering","optionD":"Principal Component Analysis","correctAnswer":"B"},{"id":90,"question":"In a Smart Door Access system, what is the role of the 'Actuator'?","optionA":"To physically lock or unlock the door","optionB":"To sense the person's face","optionC":"To send an email notification","optionD":"To encrypt the data","correctAnswer":"A"},{"id":91,"question":"Which cloud platform provides specific services like 'IoT Core' and 'SageMaker' for AIoT?","optionA":"AWS","optionB":"Netflix","optionC":"Adobe Creative Cloud","optionD":"Spotify","correctAnswer":"A"},{"id":92,"question":"What is 'Over-the-Air' (OTA) updating in AIoT?","optionA":"Updating devices via a physical cable","optionB":"Remotely updating device firmware/software via a wireless connection","optionC":"Replacing the battery of a device","optionD":"Cleaning the sensor surface","correctAnswer":"B"},{"id":93,"question":"In Plant Health Analysis, 'NDVI' stands for:","optionA":"Natural Daily Vegetable Index","optionB":"New Data Visual Integration Index","optionC":"Normalized Difference Vegetation Index","optionD":"Nitrogen Detection and Verification Interface","correctAnswer":"C"},{"id":94,"question":"Which security protocol is standard for securing communication between AIoT devices and the Cloud?","optionA":"TLS/SSL","optionB":"POP3","optionC":"WEP","optionD":"Telnet","correctAnswer":"A"},{"id":95,"question":"A Smart Traffic system that communicates with a driver's smartphone to vibrate when the light is green is an example of:","optionA":"Edge AI","optionB":"V2X (Vehicle-to-Everything) communication","optionC":"Blockchain","optionD":"Offline processing","correctAnswer":"B"},{"id":96,"question":"What is the primary benefit of Edge Computing in AIoT?","optionA":"Reduced Latency","optionB":"Higher Power Resource","optionC":"Unlimited Storage","optionD":"Lower Accuracy","correctAnswer":"A"},{"id":97,"question":"Which model is best for time-series weather data?","optionA":"LSTM","optionB":"K-Means","optionC":"CNN","optionD":"Decision Trees","correctAnswer":"A"},{"id":98,"question":"Sensor fusion helps to:","optionA":"Increase noise","optionB":"Reduce reliability","optionC":"Improve data accuracy","optionD":"Save manufacturing costs","correctAnswer":"C"},{"id":99,"question":"Which protocol is best for long-range, low-power remote sensors?","optionA":"LoRaWAN","optionB":"HDMI","optionC":"Bluetooth Classic","optionD":"Fiber Optics","correctAnswer":"A"},{"id":100,"question":"What does 'Denoising' do?","optionA":"Increases signal volume","optionB":"Filters random errors","optionC":"Encrypts the data","optionD":"Deletes old files","correctAnswer":"B"},{"id":101,"question":"Relative Humidity and Temperature help define the:","optionA":"Wind direction","optionB":"Cloud color","optionC":"Battery life","optionD":"Dew point","correctAnswer":"D"},{"id":102,"question":"An AIoT Gateway's main role is:","optionA":"Physical protection","optionB":"Data bridging","optionC":"Manual calibration","optionD":"Power generation","correctAnswer":"B"},{"id":103,"question":"Overfitting leads to:","optionA":"Perfect real-world accuracy","optionB":"Faster training","optionC":"Low battery drain","optionD":"Poor generalization","correctAnswer":"D"},{"id":104,"question":"Which sensor measures atmospheric pressure?","optionA":"Anemometer","optionB":"Hygrometer","optionC":"Barometer","optionD":"Pyranometer","correctAnswer":"C"},{"id":105,"question":"A pyranometer measures:","optionA":"Rainfall","optionB":"Solar radiation","optionC":"Wind speed","optionD":"Soil moisture","correctAnswer":"B"},{"id":106,"question":"Which protocol is typically used for short-range communication between sensors and a local hub?","optionA":"Zigbee","optionB":"Satellite","optionC":"5G","optionD":"AM Radio","correctAnswer":"A"},{"id":107,"question":"MQTT stands for:","optionA":"Massive Queue Telemetry Transport","optionB":"Message Queuing Telemetry Transport","optionC":"Multi-Query Transport Tool","optionD":"Mobile Quick Text Tool","correctAnswer":"B"},{"id":108,"question":"An anemometer is used to measure:","optionA":"Temperature","optionB":"Light intensity","optionC":"Humidity","optionD":"Wind speed","correctAnswer":"D"},{"id":109,"question":"Which of these is an 'Actuator' rather than a sensor?","optionA":"Thermistor","optionB":"Rain Gauge","optionC":"Motor-driven ventilation fan","optionD":"Barometer","correctAnswer":"C"},{"id":110,"question":"Which cloud platform is widely used for IoT data storage?","optionA":"AWS IoT Core","optionB":"Adobe Photoshop","optionC":"Microsoft Word","optionD":"Windows Media Player","correctAnswer":"A"},{"id":111,"question":"What is the primary benefit of Edge Computing in AIoT?","optionA":"Lower Accuracy","optionB":"Unlimited Storage","optionC":"Higher Power Usage","optionD":"Reduced Latency","correctAnswer":"D"},{"id":112,"question":"Which model is best for time-series weather data?","optionA":"CNN","optionB":"K-Means","optionC":"LSTM","optionD":"Decision Trees","correctAnswer":"C"},{"id":113,"question":"Sensor fusion helps to:","optionA":"Increase noise","optionB":"Improve data accuracy","optionC":"Reduce reliability","optionD":"Save manufacturing costs","correctAnswer":"B"},{"id":114,"question":"Which protocol is best for long-range, low-power remote sensors?","optionA":"LoRaWAN","optionB":"HDMI","optionC":"Bluetooth Classic","optionD":"Fiber Optics","correctAnswer":"A"},{"id":115,"question":"What does 'Denoising' do?","optionA":"Increases signal volume","optionB":"Deletes old files","optionC":"Encrypts the data","optionD":"Filters random errors","correctAnswer":"D"},{"id":116,"question":"Relative Humidity and Temperature help define the:","optionA":"Wind direction","optionB":"Dew point","optionC":"Battery life","optionD":"Cloud color","correctAnswer":"B"},{"id":117,"question":"An AIoT Gateway's main role is:","optionA":"Physical protection","optionB":"Manual calibration","optionC":"Data bridging","optionD":"Power generation","correctAnswer":"C"},{"id":118,"question":"Overfitting leads to:","optionA":"Perfect real-world accuracy","optionB":"Poor generalization","optionC":"Low battery drain","optionD":"Faster training","correctAnswer":"B"},{"id":119,"question":"MAE and RMSE are used for:","optionA":"Evaluating model error","optionB":"Measuring battery","optionC":"Measuring wind speed","optionD":"Detecting moisture","correctAnswer":"A"},{"id":120,"question":"Which sensor measures atmospheric pressure?","optionA":"Anemometer","optionB":"Hygrometer","optionC":"Barometer","optionD":"Pyranometer","correctAnswer":"C"},{"id":121,"question":"A pyranometer measures:","optionA":"Rainfall","optionB":"Solar radiation","optionC":"Wind speed","optionD":"Soil moisture","correctAnswer":"B"},{"id":122,"question":"Which protocol is typically used for short-range communication between sensors and a local hub?","optionA":"Zigbee","optionB":"Satellite","optionC":"5G","optionD":"AM Radio","correctAnswer":"A"},{"id":123,"question":"MQTT stands for:","optionA":"Massive Queue Telemetry Transport","optionB":"Message Queuing Telemetry Transport","optionC":"Multi-Query Transport Tool","optionD":"Mobile Quick Text Tool","correctAnswer":"B"},{"id":124,"question":"An anemometer is used to measure:","optionA":"Temperature","optionB":"Light intensity","optionC":"Humidity","optionD":"Wind speed","correctAnswer":"D"},{"id":125,"question":"Which of these is an 'Actuator' rather than a sensor?","optionA":"Thermistor","optionB":"Rain Gauge","optionC":"Motor-driven ventilation fan","optionD":"Barometer","correctAnswer":"C"},{"id":126,"question":"What is the resolution of a sensor?","optionA":"The physical size","optionB":"The smallest change it can detect","optionC":"The maximum range","optionD":"The battery capacity","correctAnswer":"B"},{"id":127,"question":"Which frequency band does LoRa typically operate in?","optionA":"Visible light","optionB":"X-ray","optionC":"2.4 GHz WiFi","optionD":"Sub-GHz (e.g., 868/915 MHz)","correctAnswer":"D"},{"id":128,"question":"What is 'Jitter' in network communication?","optionA":"Variations in packet delay","optionB":"The physical shaking of sensors","optionC":"A type of encryption","optionD":"Sensor calibration error","correctAnswer":"A"},{"id":129,"question":"The 'I' in AIoT stands for:","optionA":"Integrated","optionB":"Internet","optionC":"Intelligence","optionD":"International","correctAnswer":"C"},{"id":130,"question":"Which cloud platform is widely used for IoT data storage?","optionA":"Adobe Photoshop","optionB":"AWS IoT Core","optionC":"Microsoft Word","optionD":"Windows Media Player","correctAnswer":"B"},{"id":131,"question":"Data normalization is important because:","optionA":"It makes numbers look pretty","optionB":"It prevents features with large scales from dominating","optionC":"It deletes duplicate data","optionD":"It slows down the CPU","correctAnswer":"B"},{"id":132,"question":"Which stage comes first in a data pipeline?","optionA":"Model Deployment","optionB":"Hyperparameter Tuning","optionC":"Data Acquisition","optionD":"Data Visualization","correctAnswer":"C"},{"id":133,"question":"Supervised learning requires:","optionA":"Unlabelled data","optionB":"Labelled ground-truth data","optionC":"No data at all","optionD":"Only noise","correctAnswer":"B"},{"id":134,"question":"In 'Random Forest' models, 'Forest' refers to multiple:","optionA":"Decision Trees","optionB":"Sensors","optionC":"Gateways","optionD":"Cloud Servers","correctAnswer":"A"},{"id":135,"question":"What is a 'Missing Value' strategy?","optionA":"Ignoring it (Deletion)","optionB":"Imputation","optionC":"Interpolation","optionD":"All of the above","correctAnswer":"D"},{"id":136,"question":"The 'Learning Rate' in AI training affects:","optionA":"The sensor sampling speed","optionB":"The step size in optimization","optionC":"The WiFi speed","optionD":"The price of the hardware","correctAnswer":"B"},{"id":137,"question":"A 'False Positive' in a storm alert means:","optionA":"A storm happened but was missed","optionB":"A storm happened and was predicted","optionC":"An alert was sent but no storm occurred","optionD":"The sensor broke","correctAnswer":"C"},{"id":138,"question":"Neural networks are inspired by:","optionA":"Human biological brains","optionB":"Computer motherboards","optionC":"Weather patterns","optionD":"Radio waves","correctAnswer":"A"},{"id":139,"question":"Feature Engineering involves:","optionA":"Building physical sensors","optionB":"Selecting and transforming raw variables","optionC":"Buying more servers","optionD":"Writing documentation","correctAnswer":"B"},{"id":140,"question":"What is 'Backpropagation' used for?","optionA":"Moving data to the edge","optionB":"Cleaning sensor dust","optionC":"Updating weights in a neural network","optionD":"Sending emails","correctAnswer":"C"},{"id":141,"question":"Drift in a sensor refers to:","optionA":"A slow decrease in accuracy over time","optionB":"The sensor moving physically","optionC":"The wind speed","optionD":"Data encryption","correctAnswer":"A"},{"id":142,"question":"What is a 'Digital Twin'?","optionA":"A second physical weather station","optionB":"A virtual replica of a physical system","optionC":"A backup battery","optionD":"A cloned AI model","correctAnswer":"B"},{"id":143,"question":"OTA stands for:","optionA":"Open-Technology-Architecture","optionB":"Only-Time-Alert","optionC":"Over-The-Air (Updates)","optionD":"Outer-Thermal-Area","correctAnswer":"C"},{"id":144,"question":"Which of these is a","optionA":"Updating sensor settings remotely","optionB":"Only receiving data","optionC":"Saving battery","optionD":"Reducing physical size","correctAnswer":"A"},{"id":145,"question":"A 'Heat Map' in weather visualization shows:","optionA":"Wind direction","optionB":"Spatial distribution of values (e.g. Temperature)","optionC":"Battery levels","optionD":"Code errors","correctAnswer":"B"},{"id":146,"question":"In the context of IoT, what is a 'Gateway'?","optionA":"A physical door in a data center","optionB":"The box the device was shipped in","optionC":"A password that you must type in every 5 minutes","optionD":"A device that connects IoT sensors to the broader internet or cloud","correctAnswer":"D"}]
+;
+
+function getGrade(pct) {
+  if (pct >= 80) return { label:'Excellent', cls:'badge-excellent', scoreCls:'score-excellent' };
+  if (pct >= 60) return { label:'Good', cls:'badge-good', scoreCls:'score-good' };
+  if (pct >= 40) return { label:'Average', cls:'badge-average', scoreCls:'score-average' };
+  return { label:'Needs Improvement', cls:'badge-poor', scoreCls:'score-poor' };
+}
+
+// ── HOME ──────────────────────────────────────────────────────────────────────
+function HomePage({ onStart }) {
+  return (
+    <div className="home">
+      <div className="home-hero">
+        <div className="home-badge">🧠 AIoT Question Bank</div>
+        <h1 className="home-title">MCQ Test<br /><span>Practice Portal</span></h1>
+        <p className="home-sub">Challenge yourself with {QUESTIONS.length} expert-curated questions<br />on Artificial Intelligence of Things</p>
+      </div>
+      <div className="home-grid">
+        <div className="stat-card">
+          <div className="stat-num">{QUESTIONS.length}</div>
+          <div className="stat-label">Total Questions</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-num">4</div>
+          <div className="stat-label">Options Each</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-num">{QUESTIONS.length}</div>
+          <div className="stat-label">Max Marks</div>
+        </div>
+      </div>
+      <div className="scheme-card">
+        <div className="scheme-title">📋 Marking Scheme</div>
+        <div className="scheme-row">
+          <span className="scheme-label">✓ Correct Answer</span>
+          <span className="scheme-badge badge-green">+1 Mark</span>
+        </div>
+        <div className="scheme-row">
+          <span className="scheme-label">✗ Incorrect Answer</span>
+          <span className="scheme-badge badge-gray">0 Mark</span>
+        </div>
+        <div className="scheme-row">
+          <span className="scheme-label">○ Unanswered</span>
+          <span className="scheme-badge badge-gray">0 Mark</span>
+        </div>
+      </div>
+      <button className="start-btn" onClick={onStart}>🚀 Start Test Now</button>
+    </div>
+  );
+}
+
+// ── SIDEBAR ───────────────────────────────────────────────────────────────────
+function Sidebar({ current, answers, visited, onJump }) {
+  return (
+    <>
+      <div className="sidebar-header">
+        <div className="sidebar-title">Question Palette</div>
+        <div className="legend">
+          <div className="legend-item"><div className="legend-dot legend-green"></div>Answered</div>
+          <div className="legend-item"><div className="legend-dot legend-orange"></div>Visited, Not Answered</div>
+          <div className="legend-item"><div className="legend-dot legend-gray"></div>Not Visited</div>
+          <div className="legend-item"><div className="legend-dot legend-blue"></div>Current</div>
+        </div>
+      </div>
+      <div className="palette">
+        <div className="palette-grid">
+          {QUESTIONS.map((q, i) => {
+            const isAnswered = answers[i] != null;
+            const isVisited = visited[i];
+            const isCurrent = i === current;
+            let cls = 'p-btn';
+            if (isCurrent) cls += ' p-current';
+            if (isAnswered) cls += ' p-answered';
+            else if (isVisited) cls += ' p-visited';
+            return (
+              <button key={i} className={cls} onClick={() => onJump(i)} title={`Q${i+1}`}>
+                {i + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── TEST ──────────────────────────────────────────────────────────────────────
+function TestPage({ onSubmit }) {
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [visited, setVisited] = useState({ 0: true });
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  const handleSubmit = useCallback(() => {
+    onSubmit(answers);
+  }, [answers, onSubmit]);
+
+  const goTo = (idx) => {
+    setCurrent(idx);
+    setVisited(v => ({ ...v, [idx]: true }));
+  };
+
+  const selectOption = (opt) => {
+    setAnswers(a => ({ ...a, [current]: opt }));
+  };
+
+  const clearAnswer = () => {
+    setAnswers(a => { const n = { ...a }; delete n[current]; return n; });
+  };
+
+  const answered = Object.keys(answers).length;
+  const remaining = QUESTIONS.length - answered;
+  const pct = Math.round((answered / QUESTIONS.length) * 100);
+
+  const q = QUESTIONS[current];
+
+  const modalStats = [
+    { label: 'Total Questions', val: QUESTIONS.length },
+    { label: 'Answered', val: answered },
+    { label: 'Not Answered', val: remaining },
+  ];
+
+  return (
+    <div className="test-layout">
+      <div className="test-main">
+        {/* Progress Bar */}
+        <div className="timer-bar">
+          <div className="progress-info">
+            <div className="prog-item">
+              <div className="prog-dot" style={{background:'var(--green)'}}></div>
+              <span>{answered} Answered</span>
+            </div>
+            <div className="prog-item">
+              <div className="prog-dot" style={{background:'var(--text3)'}}></div>
+              <span>{remaining} Remaining</span>
+            </div>
+            <div className="prog-bar-wrap">
+              <div className="prog-bar-fill" style={{width:`${pct}%`}}></div>
+            </div>
+            <span style={{fontSize:'12px',color:'var(--text3)',fontFamily:'JetBrains Mono,monospace'}}>{pct}%</span>
+          </div>
+          <button className="submit-top-btn" onClick={() => setShowConfirm(true)}>Submit Test</button>
+        </div>
+
+        {/* Question */}
+        <div className="question-area">
+          <div className="q-header">
+            <span className="q-num-badge">Question {current + 1} of {QUESTIONS.length}</span>
+            <span className="q-section">AIoT</span>
+          </div>
+          <div className="q-text">{q.question}</div>
+          <div className="options-grid">
+            {['A','B','C','D'].map(letter => {
+              const text = q[`option${letter}`];
+              const isSelected = answers[current] === letter;
+              return (
+                <button key={letter} className={`option-btn ${isSelected ? 'selected' : ''}`} onClick={() => selectOption(letter)}>
+                  <span className="option-letter">{letter}</span>
+                  <span className="option-text">{text}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="nav-btns">
+            <button className="nav-btn" onClick={() => goTo(current - 1)} disabled={current === 0}>← Prev</button>
+            <button className="nav-btn primary" onClick={() => goTo(current + 1)} disabled={current === QUESTIONS.length - 1}>Next →</button>
+            {answers[current] != null && (
+              <button className="clear-btn" onClick={clearAnswer}>✕ Clear Answer</button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar */}
+      <div className="test-sidebar">
+        <Sidebar current={current} answers={answers} visited={visited} onJump={goTo} />
+      </div>
+
+      {/* Confirm Modal */}
+      {showConfirm && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <div className="modal-icon">📋</div>
+            <div className="modal-title">Submit Test?</div>
+            <div className="modal-sub">Once submitted, you cannot change your answers. Are you sure you want to proceed?</div>
+            <div className="modal-stats">
+              {modalStats.map(s => (
+                <div className="modal-stat" key={s.label}>
+                  <span className="modal-stat-label">{s.label}</span>
+                  <span className="modal-stat-val">{s.val}</span>
+                </div>
+              ))}
+            </div>
+            <div className="modal-btns">
+              <button className="modal-btn modal-cancel" onClick={() => setShowConfirm(false)}>Cancel</button>
+              <button className="modal-btn modal-confirm" onClick={() => handleSubmit()}>Submit</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── RESULT ────────────────────────────────────────────────────────────────────
+function ResultPage({ answers, onReview, onRetry }) {
+  const total = QUESTIONS.length;
+  const solved = Object.keys(answers).length;
+  const unanswered = total - solved;
+  let correct = 0, incorrect = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (answers[i] == null) return;
+    if (answers[i] === q.correctAnswer) correct++;
+    else incorrect++;
+  });
+  const marks = correct;
+  const pct = ((marks / total) * 100).toFixed(2);
+  const grade = getGrade(parseFloat(pct));
+
+  return (
+    <div className="result-page">
+      <div className="result-hero">
+        <div className={`result-badge ${grade.cls}`}>{grade.label}</div>
+        <div className={`result-score ${grade.scoreCls}`}>{pct}%</div>
+        <div className="score-label">You scored {marks} out of {total}</div>
+      </div>
+      <div className="result-cards">
+        <div className="result-card">
+          <div className="result-card-num num-total">{total}</div>
+          <div className="result-card-label">Total Questions</div>
+        </div>
+        <div className="result-card">
+          <div className="result-card-num num-solved">{solved}</div>
+          <div className="result-card-label">Total Solved</div>
+        </div>
+        <div className="result-card">
+          <div className="result-card-num num-correct">{correct}</div>
+          <div className="result-card-label">Correct</div>
+        </div>
+        <div className="result-card">
+          <div className="result-card-num num-incorrect">{incorrect}</div>
+          <div className="result-card-label">Incorrect</div>
+        </div>
+        <div className="result-card">
+          <div className="result-card-num" style={{color:'var(--text3)'}}>{unanswered}</div>
+          <div className="result-card-label">Not Answered</div>
+        </div>
+        <div className="result-card">
+          <div className="result-card-num num-marks">{marks}/{total}</div>
+          <div className="result-card-label">Marks Obtained</div>
+        </div>
+      </div>
+      <div className="result-actions">
+        <button className="result-btn btn-review" onClick={onReview}>📖 Review Answers</button>
+        <button className="result-btn btn-retry" onClick={onRetry}>🔄 Retry Test</button>
+      </div>
+      {/* Score breakdown bar */}
+      <div style={{background:'var(--card)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'20px'}}>
+        <div style={{fontSize:'13px',fontWeight:700,color:'var(--text2)',marginBottom:'14px',textTransform:'uppercase',letterSpacing:'1px'}}>Score Breakdown</div>
+        <div style={{display:'flex',height:'20px',borderRadius:'10px',overflow:'hidden',gap:'2px'}}>
+          <div style={{width:`${(correct/total)*100}%`,background:'var(--green)',transition:'width 1s',borderRadius:'10px 0 0 10px'}}></div>
+          <div style={{width:`${(incorrect/total)*100}%`,background:'var(--red)',transition:'width 1s'}}></div>
+          <div style={{flex:1,background:'var(--bg3)',transition:'width 1s',borderRadius:'0 10px 10px 0'}}></div>
+        </div>
+        <div style={{display:'flex',gap:'20px',marginTop:'12px',fontSize:'12px',flexWrap:'wrap'}}>
+          <div style={{display:'flex',alignItems:'center',gap:'6px'}}><div style={{width:'10px',height:'10px',borderRadius:'2px',background:'var(--green)'}}></div><span style={{color:'var(--text2)'}}>Correct ({correct})</span></div>
+          <div style={{display:'flex',alignItems:'center',gap:'6px'}}><div style={{width:'10px',height:'10px',borderRadius:'2px',background:'var(--red)'}}></div><span style={{color:'var(--text2)'}}>Incorrect ({incorrect})</span></div>
+          <div style={{display:'flex',alignItems:'center',gap:'6px'}}><div style={{width:'10px',height:'10px',borderRadius:'2px',background:'var(--bg3)',border:'1px solid var(--border)'}}></div><span style={{color:'var(--text2)'}}>Unanswered ({unanswered})</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── REVIEW ────────────────────────────────────────────────────────────────────
+function ReviewPage({ answers, onBack }) {
+  const [filter, setFilter] = useState('all');
+  const filters = [
+    { key:'all', label:'All' },
+    { key:'correct', label:'✓ Correct' },
+    { key:'incorrect', label:'✗ Incorrect' },
+    { key:'unanswered', label:'○ Unanswered' },
+  ];
+
+  const items = QUESTIONS.map((q, i) => {
+    const ua = answers[i];
+    let status = 'unanswered';
+    if (ua != null) status = ua === q.correctAnswer ? 'correct' : 'incorrect';
+    return { q, i, ua, status };
+  }).filter(item => filter === 'all' || item.status === filter);
+
+  return (
+    <div className="review-page">
+      <div className="review-header">
+        <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+          <button className="back-btn" onClick={onBack}>← Back to Results</button>
+          <h2 className="review-title">Answer Review</h2>
+        </div>
+        <div className="review-filters">
+          {filters.map(f => (
+            <button key={f.key} className={`filter-btn ${filter===f.key?'active':''}`} onClick={() => setFilter(f.key)}>{f.label}</button>
+          ))}
+        </div>
+      </div>
+      <div className="review-items">
+        {items.map(({ q, i, ua, status }) => (
+          <div className="review-item" key={i}>
+            <div className="review-item-header">
+              <span className="review-q-num">Q{i+1}</span>
+              <span className={`review-status ${status==='correct'?'status-correct':status==='incorrect'?'status-incorrect':'status-unanswered'}`}>
+                {status==='correct'?'✓ Correct':status==='incorrect'?'✗ Incorrect':'○ Not Answered'}
+              </span>
+            </div>
+            <div className="review-q-text">{q.question}</div>
+            <div className="review-options">
+              {['A','B','C','D'].map(letter => {
+                const text = q[`option${letter}`];
+                const isCorrect = letter === q.correctAnswer;
+                const isUserAnswer = letter === ua;
+                let cls = 'review-option neutral';
+                if (isCorrect) cls = 'review-option correct';
+                else if (isUserAnswer && !isCorrect) cls = 'review-option incorrect';
+                return (
+                  <div className={cls} key={letter}>
+                    <span className="review-opt-letter">{letter}</span>
+                    <span>{text}</span>
+                    {isCorrect && <span style={{marginLeft:'auto',fontSize:'11px',fontWeight:700}}>✓ Correct</span>}
+                    {isUserAnswer && !isCorrect && <span style={{marginLeft:'auto',fontSize:'11px',fontWeight:700}}>Your Answer</span>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        {items.length === 0 && (
+          <div style={{textAlign:'center',padding:'48px',color:'var(--text2)'}}>No questions in this category.</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── APP ───────────────────────────────────────────────────────────────────────
+function App() {
+  const [page, setPage] = useState('home');
+  const [answers, setAnswers] = useState({});
+  const [darkMode, setDarkMode] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.className = darkMode ? '' : 'light';
+  }, [darkMode]);
+
+  const handleStart = () => setPage('test');
+  const handleSubmit = (ans) => { setAnswers(ans); setPage('result'); };
+  const handleRetry = () => { setAnswers({}); setPage('home'); };
+  const handleReview = () => setPage('review');
+  const handleBackToResult = () => setPage('result');
+
+  return (
+    <div className="app">
+      <nav className="nav">
+        <span className="nav-brand">⚡ MCQ Test Practice</span>
+        <div className="nav-right">
+          {page !== 'home' && <span style={{fontSize:'12px',color:'var(--text3)',fontFamily:'JetBrains Mono,monospace'}}>AIoT · {QUESTIONS.length} Q</span>}
+          <button className="theme-btn" onClick={() => setDarkMode(!darkMode)} title="Toggle theme">
+            {darkMode ? '☀️' : '🌙'}
+          </button>
+        </div>
+      </nav>
+      {page === 'home' && <HomePage onStart={handleStart} />}
+      {page === 'test' && <TestPage onSubmit={handleSubmit} />}
+      {page === 'result' && <ResultPage answers={answers} onReview={handleReview} onRetry={handleRetry} />}
+      {page === 'review' && <ReviewPage answers={answers} onBack={handleBackToResult} />}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
